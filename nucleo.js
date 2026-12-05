@@ -15,6 +15,16 @@ function dinheiro(valorCentavos) {
     return (valorCentavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+// texto que acompanha a divisão por valor enquanto ela é digitada; campo vazio ou inválido conta como zero
+function resumoDivisao(total, partes) {
+    const soma = partes.reduce((a, b) => a + (b || 0), 0);
+    const somado = "Soma: " + dinheiro(soma);
+    if (!total) return somado + " · Informe o valor total";
+    if (soma < total) return somado + " · Falta " + dinheiro(total - soma) + " para completar " + dinheiro(total);
+    if (soma > total) return somado + " · Passou " + dinheiro(soma - total) + " de " + dinheiro(total);
+    return somado + " · Divisão completa";
+}
+
 // devolve a mensagem do primeiro problema, ou null se estiver tudo certo
 function problema(l) {
     if (!l.valorCentavos) return "Informe um valor maior que zero";
@@ -45,5 +55,5 @@ function nomesDoArquivo(texto) {
 }
 
 if (typeof module !== "undefined") {
-    module.exports = { centavos, dinheiro, problema, arquivoDeLancamentos, nomesDoArquivo };
+    module.exports = { centavos, dinheiro, resumoDivisao, problema,arquivoDeLancamentos, nomesDoArquivo };
 }

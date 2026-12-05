@@ -76,6 +76,7 @@ function montarEscolha(marcadas = [], partes = []) {
         linha.append(rotulo, parte);
         area.append(linha);
         caixa.onchange = mostrarPartes;
+        parte.oninput = mostrarResumo;
     }
     mostrarPartes();
 }
@@ -85,6 +86,15 @@ function mostrarPartes() {
         linha.querySelector(".parte").hidden =
             !$("por-valor").checked || !linha.querySelector("[type=checkbox]").checked;
     }
+    mostrarResumo();
+}
+
+function mostrarResumo() {
+    $("resumo-divisao").hidden = !$("por-valor").checked;
+    const partes = [...document.querySelectorAll("#escolha-pessoas .parte")]
+        .filter(parte => !parte.hidden)
+        .map(parte => centavos(parte.value));
+    $("resumo-divisao").textContent = resumoDivisao(centavos($("valor").value), partes);
 }
 
 function ajustarParcelas() {
@@ -265,6 +275,7 @@ for (const item of document.querySelectorAll("nav button")) {
 $("formulario").onsubmit = salvar;
 $("natureza").onchange = ajustarParcelas;
 $("por-valor").onchange = mostrarPartes;
+$("valor").oninput = mostrarResumo;
 $("cancelar").onclick = limparFormulario;
 $("exportar").onclick = exportar;
 $("adicionar-pessoa").onclick = adicionarPessoa;
