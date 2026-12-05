@@ -1,0 +1,76 @@
+:root { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0 auto;
+    max-width: 520px;
+    padding: 0 16px 32px;
+    background: #16171d;
+    color: #e8e9ee;
+    font: 16px "Segoe UI", Roboto, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+nav {
+    display: flex;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    padding: 12px 0;
+    background: #16171d;
+}
+
+nav button { flex: 1; padding: 10px 2px; font-size: 14px; }
+
+input, select, button {
+    font: inherit;
+    color: inherit;
+    background: #1e1f26;
+    border: 1px solid #33353f;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+button { cursor: pointer; }
+
+button.principal, nav button.selecionado {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+label { display: block; margin-bottom: 12px; color: #9a9caa; }
+
+label input, label select { display: block; width: 100%; margin-top: 4px; color: #e8e9ee; }
+
+fieldset { border: 1px solid #33353f; border-radius: 12px; margin: 0 0 12px; }
+
+.marcar { display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 0; color: #e8e9ee; }
+
+.marcar input { width: 22px; height: 22px; margin: 0; flex: none; }
+
+.pessoa { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.pessoa input.parte { width: 120px; padding: 8px; }
+
+form > button, section > button { width: 100%; margin-bottom: 8px; }
+
+.linha { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.linha input { flex: 1; min-width: 0; }
+
+.cartao {
+    background: #1e1f26;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.cartao small { display: block; color: #9a9caa; margin: 4px 0 8px; }
+
+.cartao button { padding: 8px 12px; margin-right: 8px; background: transparent; }
+
+#aviso { min-height: 1.4em; margin: 0 0 8px; color: #8ab4ff; }

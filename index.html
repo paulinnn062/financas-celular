@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16171d">
+    <title>Finanças</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icone-192.png">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<nav>
+    <button type="button" data-aba="novo" class="selecionado">Novo</button>
+    <button type="button" data-aba="atual">Atual (<span id="contagem">0</span>)</button>
+    <button type="button" data-aba="exportadas">Exportadas</button>
+    <button type="button" data-aba="pessoas">Pessoas</button>
+</nav>
+
+<p id="aviso" role="status"></p>
+
+<section id="novo">
+    <form id="formulario" novalidate>
+        <label>Tipo
+            <select id="natureza">
+                <option value="COMPRA">Compra</option>
+                <option value="PAGAMENTO">Pagamento</option>
+            </select>
+        </label>
+        <label>Valor (R$)
+            <input id="valor" inputmode="decimal" autocomplete="off" placeholder="0,00">
+        </label>
+        <label>Data
+            <input id="data" type="date">
+        </label>
+        <label>Cartão
+            <select id="cartao">
+                <option>NUBANK</option>
+                <option>FLAVIOS</option>
+                <option>MARISA</option>
+                <option>NENHUM</option>
+            </select>
+        </label>
+        <label id="campo-parcelas">Parcelas
+            <input id="parcelas" type="number" inputmode="numeric" min="1" max="120" value="1">
+        </label>
+        <label>Descrição
+            <input id="descricao" autocomplete="off">
+        </label>
+        <fieldset>
+            <legend>Pessoas</legend>
+            <label class="marcar"><input id="por-valor" type="checkbox"> Dividir por valor</label>
+            <div id="escolha-pessoas"></div>
+        </fieldset>
+        <button class="principal" id="salvar">Adicionar</button>
+        <button type="button" id="cancelar" hidden>Cancelar edição</button>
+    </form>
+</section>
+
+<section id="atual" hidden>
+    <div id="lista-atual"></div>
+    <button type="button" class="principal" id="exportar">Exportar</button>
+</section>
+
+<section id="exportadas" hidden>
+    <div id="lista-exportadas"></div>
+</section>
+
+<section id="pessoas" hidden>
+    <label class="arquivo">Carregar arquivo de pessoas do PC
+        <input id="arquivo-pessoas" type="file" accept=".json,application/json">
+    </label>
+    <div class="linha">
+        <input id="nome-pessoa" autocomplete="off" placeholder="Nome">
+        <button type="button" id="adicionar-pessoa">Adicionar</button>
+    </div>
+    <div id="lista-pessoas"></div>
+</section>
+
+<script src="nucleo.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>
