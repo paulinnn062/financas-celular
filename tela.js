@@ -1,3 +1,6 @@
+// aumentar a cada publicação, para conferir no celular qual versão está aberta
+const VERSAO = 3;
+
 const $ = id => document.getElementById(id);
 
 // tudo fica gravado no aparelho, em três chaves
@@ -211,7 +214,7 @@ async function enviar(lote) {
             avisar("Compartilhamento cancelado. O lote está em Exportadas.");
         } else if (erro.name === "NotAllowedError") {
             // o navegador só deixa compartilhar logo depois de um toque
-            avisar("Não deu para abrir o compartilhar. Use \"Exportar de novo\" em Exportadas.");
+            avisar("Não deu para abrir o compartilhar. Use \"Exportar de novo\" em Exportadas. (" + erro.message + ")");
         } else {
             baixar(conteudo, nome + ".json");
         }
@@ -311,3 +314,12 @@ mostrarPessoas();
 // pede ao navegador para não apagar os dados quando faltar espaço
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+$("versao").textContent = "Versão " + VERSAO;
+$("atualizar").onclick = async () => {
+    if (navigator.serviceWorker) {
+        const registro = await navigator.serviceWorker.getRegistration();
+        if (registro) await registro.update().catch(() => {});
+    }
+    location.reload();
+};

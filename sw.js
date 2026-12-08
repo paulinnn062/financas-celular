@@ -5,12 +5,18 @@ const ARQUIVOS = ["./", "index.html", "estilo.css", "nucleo.js", "tela.js", "man
 
 self.addEventListener("install", evento => {
     evento.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ARQUIVOS)));
+    self.skipWaiting();
+});
+
+self.addEventListener("activate", evento => {
+    evento.waitUntil(self.clients.claim());
 });
 
 self.addEventListener("fetch", evento => {
     if (evento.request.method !== "GET") return;
     evento.respondWith(
-        fetch(evento.request)
+        // no-cache: sempre confere no servidor, sem usar a cópia de 10 minutos do navegador
+        fetch(evento.request.url, { cache: "no-cache" })
             .then(resposta => {
                 if (resposta.ok) {
                     const copia = resposta.clone();
