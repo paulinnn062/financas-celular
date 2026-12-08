@@ -184,12 +184,37 @@ function mostrarAtual() {
     }
 }
 
-function baixar(lote) {
+function baixar(conteudo, nome) {
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([arquivoDeLancamentos(lote.lancamentos)], { type: "application/json" }));
-    link.download = "lancamentos-" + lote.quando.replace(/\D/g, "").slice(0, 14) + ".json";
+    link.href = URL.createObjectURL(new Blob([conteudo], { type: "application/json" }));
+    link.download = nome;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    avisar("Arquivo salvo em Downloads");
+}
+
+// abre a janela de compartilhar do celular; sem suporte, baixa o arquivo
+async function enviar(lote) {
+    const conteudo = arquivoDeLancamentos(lote.lancamentos);
+    const nome = "lancamentos-" + lote.quando.replace(/\D/g, "").slice(0, 14) + ".json";
+    const arquivo = new File([conteudo], nome, { type: "application/json" });
+    if (!navigator.canShare || !navigator.canShare({ files: [arquivo] })) {
+        baixar(conteudo, nome);
+        return;
+    }
+    try {
+        await navigator.share({ files: [arquivo], title: nome });
+        avisar("Arquivo compartilhado");
+    } catch (erro) {
+        if (erro.name === "AbortError") {
+            avisar("Compartilhamento cancelado. O lote está em Exportadas.");
+        } else if (erro.name === "NotAllowedError") {
+            // o navegador só deixa compartilhar logo depois de um toque
+            avisar("Não deu para abrir o compartilhar. Use \"Exportar de novo\" em Exportadas.");
+        } else {
+            baixar(conteudo, nome);
+        }
+    }
 }
 
 function exportar() {
@@ -199,11 +224,10 @@ function exportar() {
     // guarda a cópia antes de esvaziar a lista atual
     gravar("exportadas", [lote, ...ler("exportadas")]);
     gravar("atual", []);
-    baixar(lote);
     limparFormulario();
     mostrarAtual();
     mostrarExportadas();
-    avisar("Arquivo salvo em Downloads");
+    enviar(lote);
 }
 
 function mostrarExportadas() {
@@ -215,10 +239,7 @@ function mostrarExportadas() {
     }
     for (const lote of lotes) {
         const titulo = new Date(lote.quando).toLocaleString("pt-BR") + " · " + lote.lancamentos.length + " lançamento(s)";
-        area.append(elemento("h3", titulo), botao("Exportar de novo", () => {
-            baixar(lote);
-            avisar("Arquivo salvo em Downloads");
-        }));
+        area.append(elemento("h3", titulo), botao("Exportar de novo", () => enviar(lote)));
         area.append(...lote.lancamentos.map(descrever));
     }
 }
