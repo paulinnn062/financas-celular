@@ -196,10 +196,11 @@ function baixar(conteudo, nome) {
 // abre a janela de compartilhar do celular; sem suporte, baixa o arquivo
 async function enviar(lote) {
     const conteudo = arquivoDeLancamentos(lote.lancamentos);
-    const nome = "lancamentos-" + lote.quando.replace(/\D/g, "").slice(0, 14) + ".json";
-    const arquivo = new File([conteudo], nome, { type: "application/json" });
+    const nome = "lancamentos-" + lote.quando.replace(/\D/g, "").slice(0, 14);
+    // o Android não compartilha .json; o conteúdo continua sendo JSON
+    const arquivo = new File([conteudo], nome + ".txt", { type: "text/plain" });
     if (!navigator.canShare || !navigator.canShare({ files: [arquivo] })) {
-        baixar(conteudo, nome);
+        baixar(conteudo, nome + ".json");
         return;
     }
     try {
@@ -212,7 +213,7 @@ async function enviar(lote) {
             // o navegador só deixa compartilhar logo depois de um toque
             avisar("Não deu para abrir o compartilhar. Use \"Exportar de novo\" em Exportadas.");
         } else {
-            baixar(conteudo, nome);
+            baixar(conteudo, nome + ".json");
         }
     }
 }
